@@ -184,12 +184,28 @@ byId("publication-list").replaceChildren(
 
 /* projects, filterable by kind */
 const kindLabels = { quantum: "|quantum⟩", ai: "|ai⟩", blockchain: "|blockchain⟩" };
-const projectCards = (profile.projects || []).map((item) => {
+const projectCards = (profile.projects || []).map((item, index) => {
   const card = make("article", "project");
   card.dataset.kind = item.kind;
   const meta = make("div", "meta");
   meta.append(make("b", "", kindLabels[item.kind] || item.kind), make("span", "", item.date));
-  card.append(meta, make("h3", "", item.title), make("p", "where", item.where), make("p", "", item.text));
+  const description = make("p", "project-description", item.text);
+  description.id = "project-description-" + index;
+  const toggle = make("button", "project-toggle", "Read more");
+  toggle.type = "button";
+  toggle.hidden = true;
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", description.id);
+  toggle.setAttribute("aria-label", "Read more: " + item.title);
+  toggle.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") !== "true";
+    description.classList.toggle("expanded", expanded);
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.textContent = expanded ? "Read less" : "Read more";
+    toggle.setAttribute("aria-label", toggle.textContent + ": " + item.title);
+    updateProjectToggles();
+  });
+  card.append(meta, make("h3", "", item.title), make("p", "where", item.where), description, toggle);
   const chips = make("div", "chips");
   (item.tags || []).forEach((tag) => chips.append(make("span", "", tag)));
   card.append(chips);
@@ -203,6 +219,19 @@ const projectCards = (profile.projects || []).map((item) => {
 });
 byId("project-list").replaceChildren(...projectCards);
 
+// Offer expansion only when the four-line preview actually clips the text.
+function updateProjectToggles() {
+  projectCards.forEach((card) => {
+    if (card.hidden) return;
+    const description = card.querySelector(".project-description");
+    const toggle = card.querySelector(".project-toggle");
+    toggle.hidden = !description.classList.contains("expanded") && description.scrollHeight <= description.clientHeight + 1;
+  });
+}
+const projectObserver = new ResizeObserver(updateProjectToggles);
+projectObserver.observe(byId("project-list"));
+document.fonts.ready.then(updateProjectToggles);
+
 const kinds = ["all", ...new Set((profile.projects || []).map((item) => item.kind))];
 const filterButtons = kinds.map((kind) => {
   const button = make("button", "", kind === "all" ? "Σ all" : kindLabels[kind] || kind);
@@ -211,6 +240,7 @@ const filterButtons = kinds.map((kind) => {
   button.addEventListener("click", () => {
     filterButtons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
     projectCards.forEach((card) => (card.hidden = kind !== "all" && card.dataset.kind !== kind));
+    updateProjectToggles();
   });
   return button;
 });

@@ -157,6 +157,9 @@
     .project h3{margin:8px 0 6px;font:550 .96rem/1.35 var(--sans);letter-spacing:-.014em}
     .project p{margin:0;font-size:.84rem;line-height:1.55;color:var(--ink-2)}
     .project .where{margin:0 0 8px;font:400 .68rem var(--mono);color:var(--muted)}
+    .project-description:not(.expanded){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+    .project-toggle{align-self:flex-start;margin-top:8px;padding:0 0 1px;border:0;border-bottom:1px solid var(--line-2);background:none;color:var(--ink);font:400 .68rem var(--mono);cursor:pointer;transition:color .2s,border-color .2s}
+    .project-toggle:hover,.project-toggle[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
     .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
     .chips span{padding:1px 7px;border:1px solid var(--line);font:400 .62rem var(--mono);color:var(--muted)}
     .project .actions{margin-top:10px}

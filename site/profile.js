@@ -59,7 +59,7 @@ window.PROFILE = {
     {
       date: "2026.07",
       text: "Presented the poster **Quantum-Ready Image Segmentation for Image Forgery Localization** at DFRWS USA 2026.",
-      url: "assets/dfrws-2026-poster.pdf",
+      url: "assets/dfrws-2026-poster.pdf?v=2",
     },
     {
       date: "2026.01",
@@ -122,7 +122,7 @@ window.PROFILE = {
     {
       id: "dfrws-image-forgery",
       // The final poster has a Key Takeaway rather than a separate abstract.
-      summary: "We cast image forgery localization as a QUBO and solve it as an exact, quantum-ready graph cut. A patch-based decomposition scales it, and a training-free JPEG-ghost cue seeds it automatically. The method reaches 0.52 mean IoU on AutoSplice and 0.77 on CASIA v2.0.",
+      summary: "We introduce a patch-based QUBO segmentation framework that enables efficient forgery localization on high-resolution images through automated seed generation and overlap-aware optimization.",
       authors: [
         { name: "Thinh Nguyen-Cong", self: true },
         { name: "Sanskriti Gyawali", url: "https://www.linkedin.com/in/sanskritigyawali" },
@@ -131,7 +131,7 @@ window.PROFILE = {
       title: "Quantum-Ready Image Segmentation for Image Forgery Localization",
       venue: "DFRWS USA 2026 · Poster",
       links: {
-        Poster: "assets/dfrws-2026-poster.pdf",
+        Poster: "assets/dfrws-2026-poster.pdf?v=2",
         Code: "https://github.com/hydrogen1999/qubo-partition",
       },
     },
@@ -168,9 +168,7 @@ window.PROFILE = {
       ],
       title: "Utilizing Blockchain Technology for Enhancing Food Traceability",
       venue: "Vietnam Trade and Industry Review, vol. 3, pp. 312–318, 2024",
-      links: {
-        Paper: "https://drive.google.com/file/d/1YS9aFc2ne2rHuTPzivTnzOsXIeQxNxpt/view",
-      },
+      links: {},
       bibtex: `@article{nguyencong2024traceability,
   title   = {Utilizing Blockchain Technology for Enhancing Food Traceability},
   author  = {Nguyen-Cong, Thinh and Lê, Ngoc C.},

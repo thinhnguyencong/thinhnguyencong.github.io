@@ -161,13 +161,16 @@ window.PROFILE = {
     },
     {
       id: "food-traceability",
+      abstract: "Ensuring food safety is always a top concern, particularly amidst challenges such as pollution, pesticide use, and industrial impact on the food supply. Contaminated food not only poses health risks but also fuels consumer anxiety and impacts market dynamics. Although various traceability systems have been adopted to uphold food quality standards throughout the supply chain, the complexity of supply chains limits scalability and transparency. Blockchain emerges as a potent solution, offering attributes such as data transparency, verifiability, immutability, nonrepudiability, and security. This research proposes a comprehensive model for a robust Blockchain-based food traceability system. Its primary aim is to provide an overview of Blockchain technology and emphasize the benefits of using Blockchain for traceability.",
       authors: [
         { name: "Thinh Nguyen-Cong", self: true },
         { name: "Ngoc C. Lê", url: "https://scholar.google.com/citations?user=U7NA72oAAAAJ&hl=en" },
       ],
       title: "Utilizing Blockchain Technology for Enhancing Food Traceability",
       venue: "Vietnam Trade and Industry Review, vol. 3, pp. 312–318, 2024",
-      links: {},
+      links: {
+        Paper: "https://drive.google.com/file/d/1YS9aFc2ne2rHuTPzivTnzOsXIeQxNxpt/view",
+      },
       bibtex: `@article{nguyencong2024traceability,
   title   = {Utilizing Blockchain Technology for Enhancing Food Traceability},
   author  = {Nguyen-Cong, Thinh and Lê, Ngoc C.},

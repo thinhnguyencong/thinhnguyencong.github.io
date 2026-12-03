@@ -97,7 +97,7 @@ window.PROFILE = {
       },
     },
     {
-      authors: [{ name: "T. Nguyen-Cong", self: true }, { name: "T. N. Dinh", url: "https://thang-dinh.github.io/" }],
+      authors: [{ name: "Thinh Nguyen-Cong", self: true }, { name: "T. N. Dinh", url: "https://thang-dinh.github.io/" }],
       title: "Differentiable Spectral Normalization for Large-Scale Ising Optimization",
       venue: "IJCAI 2026 · pp. 2319–2327",
       links: {
@@ -116,7 +116,7 @@ window.PROFILE = {
     },
     {
       authors: [
-        { name: "T. Nguyen-Cong", self: true },
+        { name: "Thinh Nguyen-Cong", self: true },
         { name: "S. Gyawali", url: "https://www.linkedin.com/in/sanskritigyawali" },
         { name: "T. N. Dinh", url: "https://thang-dinh.github.io/" },
       ],
@@ -128,7 +128,7 @@ window.PROFILE = {
     },
     {
       authors: [
-        { name: "T. Nguyen-Cong", self: true },
+        { name: "Thinh Nguyen-Cong", self: true },
         { name: "C. N. Le", url: "https://scholar.google.com/citations?user=U7NA72oAAAAJ&hl=en" },
       ],
       title:
@@ -150,7 +150,7 @@ window.PROFILE = {
     },
     {
       authors: [
-        { name: "T. Nguyen-Cong", self: true },
+        { name: "Thinh Nguyen-Cong", self: true },
         { name: "C. N. Le", url: "https://scholar.google.com/citations?user=U7NA72oAAAAJ&hl=en" },
       ],
       title: "Utilizing Blockchain Technology for Enhancing Food Traceability",

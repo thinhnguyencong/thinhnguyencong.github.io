@@ -8,7 +8,8 @@
  *  4. interference fringes follow the cursor over the portrait.
  */
 (() => {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+  const reduced = motionPreference.matches;
   const byId = (id) => document.getElementById(id);
 
   /* ---------- 1. Ising lattice ---------- */
@@ -229,16 +230,32 @@
   /* ---------- 2. name collapses out of superposition ---------- */
   const nameEl = byId("profile-name");
   const SYMBOLS = "01ψφ|⟩⟨+−αβ↑↓";
+  // The displayed text may be mid-animation; always settle to the profile name.
+  const finalText = (window.PROFILE?.name || nameEl.textContent).replace("-", "\u2011");
+  const chars = [...finalText];
+  nameEl.textContent = finalText;
+  nameEl.setAttribute("aria-label", finalText);
   let collapsing = false;
+  let collapseFrame = 0, collapseTimer = 0, collapseRun = 0;
+
+  function finishCollapse() {
+    collapseRun += 1;
+    cancelAnimationFrame(collapseFrame);
+    clearTimeout(collapseTimer);
+    collapseFrame = 0;
+    collapseTimer = 0;
+    collapsing = false;
+    nameEl.textContent = finalText;
+  }
+
   function collapse() {
-    if (reduced || collapsing) return;
+    if (motionPreference.matches || document.hidden || collapsing) return;
     collapsing = true;
-    const finalText = nameEl.textContent;
-    nameEl.setAttribute("aria-label", finalText);
-    const chars = [...finalText];
+    const run = ++collapseRun;
     const settleAt = chars.map((ch, i) => (ch === " " ? 0 : 220 + i * 45 + Math.random() * 260));
     const begin = performance.now();
     const step = () => {
+      if (run !== collapseRun || !collapsing) return;
       const age = performance.now() - begin;
       let done = true;
       nameEl.textContent = "";
@@ -254,19 +271,25 @@
         }
       });
       if (done) {
-        nameEl.textContent = finalText;
-        collapsing = false;
-      } else requestAnimationFrame(step);
+        finishCollapse();
+      } else collapseFrame = requestAnimationFrame(step);
     };
-    requestAnimationFrame(step);
-    // never leave the name scrambled, e.g. when the tab is in the background
-    setTimeout(() => {
-      nameEl.textContent = finalText;
-      collapsing = false;
+    collapseFrame = requestAnimationFrame(step);
+    // If frames pause, restore the name and cancel the rest of this run.
+    collapseTimer = setTimeout(() => {
+      if (run === collapseRun) finishCollapse();
     }, 3000);
   }
   collapse();
   nameEl.addEventListener("pointerenter", collapse);
+  document.addEventListener("visibilitychange", finishCollapse);
+  addEventListener("pagehide", finishCollapse);
+  addEventListener("pageshow", (event) => {
+    if (event.persisted) finishCollapse();
+  });
+  motionPreference.addEventListener("change", () => {
+    if (motionPreference.matches) finishCollapse();
+  });
 
   /* ---------- 3. interests as amplitudes ---------- */
   const states = [...document.querySelectorAll(".state")];

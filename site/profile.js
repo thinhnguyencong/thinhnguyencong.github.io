@@ -43,6 +43,11 @@ window.PROFILE = {
 
   news: [
     {
+      date: "2026.12",
+      text: "**MOSAIC-Q** accepted to the **AAAI 2027 Main Technical Track** (13.2% overall acceptance rate).",
+      url: "https://openreview.net/forum?id=Ev2FlBkRFS",
+    },
+    {
       date: "2026.09",
       text: "**Differentiable Spectral Normalization for Large-Scale Ising Optimization** published at IJCAI 2026.",
       url: "https://doi.org/10.24963/ijcai.2026/258",
@@ -80,6 +85,17 @@ window.PROFILE = {
   ],
 
   publications: [
+    {
+      authors: [
+        { name: "Thinh Nguyen-Cong", self: true },
+        { name: "Thang N. Dinh", url: "https://thang-dinh.github.io/" },
+      ],
+      title: "MOSAIC-Q: Hardware-Aware Inference Attacks on Optimization Instances in Quantum Clouds",
+      venue: "AAAI 2027 · Main Technical Track · Accepted",
+      links: {
+        OpenReview: "https://openreview.net/forum?id=Ev2FlBkRFS",
+      },
+    },
     {
       authors: [{ name: "T. Nguyen-Cong", self: true }, { name: "T. N. Dinh", url: "https://thang-dinh.github.io/" }],
       title: "Differentiable Spectral Normalization for Large-Scale Ising Optimization",
@@ -155,6 +171,17 @@ window.PROFILE = {
 
   // kind: "quantum" | "ai" | "blockchain" (drives the filter buttons)
   projects: [
+    {
+      kind: "quantum",
+      title: "MOSAIC-Q: Privacy in Quantum Services",
+      where: "AAAI 2027 · Accepted · VCU",
+      date: "2026",
+      text: "Studies what optimization instances submitted to quantum cloud services can reveal about sensitive information, and how privacy protections affect solution quality.",
+      tags: ["Quantum annealing", "Privacy", "Ising/QUBO"],
+      links: {
+        OpenReview: "https://openreview.net/forum?id=Ev2FlBkRFS",
+      },
+    },
     {
       kind: "quantum",
       title: "DSN: Differentiable Spectral Normalization",
